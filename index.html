@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Tools</title>
+<style>
+    body { margin: 0; font-family: Arial; display: flex; }
+    .sidebar { width: 220px; background: #111; color: #fff; height: 100vh; padding-top: 20px; position: fixed; }
+    .sidebar a { display: block; padding: 14px; color: white; text-decoration: none; cursor: pointer; }
+    .sidebar a:hover { background: #333; }
+    .content { margin-left: 240px; padding: 20px; width: 100%; }
+    .tool { display: none; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <a onclick="openTool('age')">Age Calculator</a>
+    <a onclick="openTool('bmi')">BMI Calculator</a>
+    <a onclick="openTool('pass')">Password Generator</a>
+    <a onclick="openTool('word')">Word Counter</a>
+    <a onclick="openTool('discount')">Discount Calculator</a>
+    <a onclick="openTool('qr')">QR Code Generator</a>
+</div>
+
+<div class="content">
+
+    <!-- Age Calculator -->
+    <div id="age" class="tool">
+        <h2>Age Calculator</h2>
+        <input type="date" id="dob"><button onclick="calcAge()">Calculate</button>
+        <p id="ageResult"></p>
+    </div>
+
+    <!-- BMI -->
+    <div id="bmi" class="tool">
+        <h2>BMI Calculator</h2>
+        <input id="w" placeholder="Weight (kg)">
+        <input id="h" placeholder="Height (cm)">
+        <button onclick="calcBMI()">Calculate</button>
+        <p id="bmiResult"></p>
+    </div>
+
+    <!-- Password Generator -->
+    <div id="pass" class="tool">
+        <h2>Password Generator</h2>
+        <button onclick="genPass()">Generate</button>
+        <p id="passResult"></p>
+    </div>
+
+    <!-- Word Counter -->
+    <div id="word" class="tool">
+        <h2>Word Counter</h2>
+        <textarea id="text" rows="5"></textarea>
+        <button onclick="countWords()">Count</button>
+        <p id="wordResult"></p>
+    </div>
+
+    <!-- Discount -->
+    <div id="discount" class="tool">
+        <h2>Discount Calculator</h2>
+        <input id="price" placeholder="Price">
+        <input id="disc" placeholder="Discount %">
+        <button onclick="calcDiscount()">Calculate</button>
+        <p id="discResult"></p>
+    </div>
+
+    <!-- QR Code -->
+    <div id="qr" class="tool">
+        <h2>QR Generator</h2>
+        <input id="qrText" placeholder="Enter text">
+        <button onclick="makeQR()">Generate</button>
+        <br><img id="qrImg" width="200">
+    </div>
+
+</div>
+
+<script>
+function openTool(id) {
+    document.querySelectorAll('.tool').forEach(t => t.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+function calcAge() {
+    let dob = new Date(document.getElementById("dob").value);
+    let diff = Date.now() - dob.getTime();
+    let age = new Date(diff).getUTCFullYear() - 1970;
+    document.getElementById("ageResult").innerText = "Age: " + age;
+}
+
+function calcBMI() {
+    let w = parseFloat(document.getElementById("w").value);
+    let h = parseFloat(document.getElementById("h").value) / 100;
+    let bmi = (w / (h*h)).toFixed(2);
+    document.getElementById("bmiResult").innerText = "BMI: " + bmi;
+}
+
+function genPass() {
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+    let pass = "";
+    for (let i = 0; i < 12; i++) pass += chars[Math.floor(Math.random()*chars.length)];
+    document.getElementById("passResult").innerText = pass;
+}
+
+function countWords() {
+    let tx = document.getElementById("text").value.trim();
+    document.getElementById("wordResult").innerText = "Words: " + tx.split(/\s+/).length;
+}
+
+function calcDiscount() {
+    let p = parseFloat(document.getElementById("price").value);
+    let d = parseFloat(document.getElementById("disc").value);
+    let final = p - (p * d / 100);
+    document.getElementById("discResult").innerText = "Final Price: " + final;
+}
+
+function makeQR() {
+    let txt = document.getElementById("qrText").value;
+    document.getElementById("qrImg").src =
+     "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + txt;
+}
+</script>
+
+</body>
+</html>
